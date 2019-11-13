@@ -98,4 +98,16 @@ class LoggerBuilderTest extends TestCase
         $this->assertSame($obj, $obj->setClock($clock));
         $this->assertSame($clock, $obj->getClock());
     }
+
+    /**
+     * build() メソッドによって Logger インスタンスが正しく生成されることを確認します。
+     *
+     * @covers ::build
+     */
+    public function testBuild()
+    {
+        $storage = new FileLogStorage(TEST_DATA_DIR);
+        $obj     = (new LoggerBuilder())->setStorage($storage);
+        $this->assertInstanceOf(Logger::class, $obj->build());
+    }
 }
