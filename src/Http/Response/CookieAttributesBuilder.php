@@ -191,4 +191,14 @@ class CookieAttributesBuilder
     {
         return $this->sameSite ?? "";
     }
+
+    /**
+     * このビルダーの設定内容に基づいて CookieAttributes インスタンスを構築します。
+     *
+     * @return CookieAttributes 構築された CookieAttributes オブジェクト
+     */
+    public function build(): CookieAttributes
+    {
+        return CookieAttributes::newInstance($this);
+    }
 }

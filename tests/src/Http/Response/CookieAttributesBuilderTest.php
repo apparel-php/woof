@@ -116,4 +116,15 @@ class CookieAttributesBuilderTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
         (new CookieAttributesBuilder())->setSameSite("Invalid");
     }
+
+    /**
+     * CookieAttributes インスタンスが正しく構築されることを確認します。
+     *
+     * @covers ::build
+     */
+    public function testBuild(): void
+    {
+        $obj = new CookieAttributesBuilder();
+        $this->assertInstanceOf(CookieAttributes::class, $obj->build());
+    }
 }
