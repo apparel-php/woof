@@ -81,14 +81,42 @@ class RequestBuilder
 
     /**
      * 新しい RequestBuilder インスタンスを生成します。
+     *
+     * 引数に Request オブジェクトを渡すことで、既存の Request の情報をコピーして初期化することができます。
+     *
+     * @param Request|null $request インポート元の Request オブジェクト
      */
-    public function __construct()
+    public function __construct(Request $request = null)
     {
         $this->headerList = [];
         $this->queryList  = [];
         $this->postList   = [];
         $this->cookieList = [];
         $this->fileList   = [];
+        if ($request !== null) {
+            $this->importRequest($request);
+        }
+    }
+
+    /**
+     * 指定された Request オブジェクトの状態をこのオブジェクトにインポートします。
+     *
+     * @param Request $request インポートする Request オブジェクト
+     */
+    private function importRequest(Request $request): void
+    {
+        $this->host       = $request->getHost();
+        $this->uri        = $request->getUri();
+        $this->path       = $request->getPath();
+        $this->scheme     = $request->getScheme();
+        $this->method     = $request->getMethod();
+        $this->queryList  = $request->getQueryList();
+        $this->postList   = $request->getPostList();
+        $this->cookieList = $request->getCookieList();
+        $this->fileList   = $request->getUploadFileList();
+        foreach ($request->getHeaderList() as $header) {
+            $this->setHeader($header);
+        }
     }
 
     /**
