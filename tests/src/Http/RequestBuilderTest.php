@@ -256,4 +256,17 @@ class RequestBuilderTest extends TestCase
         $this->assertSame($obj, $obj->setUploadFile("foo", $f1)->setUploadFile("bar", $f2));
         $this->assertSame($expected, $obj->getUploadFileList());
     }
+
+    /**
+     * 必要な情報が設定された状態で、正しく Request オブジェクトが生成されることを確認します。
+     *
+     * @covers ::__construct
+     * @covers ::build
+     */
+    public function testBuild(): void
+    {
+        $obj = new RequestBuilder();
+        $obj->setHost("example.com");
+        $this->assertInstanceOf(Request::class, $obj->build());
+    }
 }
