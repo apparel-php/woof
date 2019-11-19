@@ -193,4 +193,14 @@ class VariablesBuilder
     {
         return $this->files;
     }
+
+    /**
+     * 現在の設定をもとに Variables インスタンスを生成して返します。
+     *
+     * @return Variables 構築された Variables インスタンス
+     */
+    public function build(): Variables
+    {
+        return Variables::newInstance($this);
+    }
 }

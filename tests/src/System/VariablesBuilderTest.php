@@ -129,4 +129,16 @@ class VariablesBuilderTest extends TestCase
         $this->assertInstanceOf(VariablesBuilder::class, $obj->setFiles($arr));
         $this->assertSame($arr, $obj->getFiles());
     }
+
+    /**
+     * build() メソッドを呼び出すことで Variables インスタンスが生成されることを確認します。
+     *
+     * @covers ::__construct
+     * @covers ::build
+     */
+    public function testBuild(): void
+    {
+        $obj = new VariablesBuilder();
+        $this->assertInstanceOf(Variables::class, $obj->build());
+    }
 }
