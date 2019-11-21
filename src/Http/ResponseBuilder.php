@@ -42,11 +42,42 @@ class ResponseBuilder
 
     /**
      * 新しい ResponseBuilder インスタンスを生成します。
+     *
+     * 引数に Response オブジェクトを渡すことで、既存のレスポンスの情報をコピーして初期化することができます。
+     *
+     * @param Response|null $response インポート元の Response オブジェクト
      */
     public function __construct(Response $response = null)
     {
         $this->headerList = [];
         $this->cookieList = [];
+        if ($response !== null) {
+            $this->importResponse($response);
+        }
+    }
+
+    /**
+     * 指定された Response オブジェクトの状態をこのビルダーにインポートします。
+     * Content-Type と Content-Length は、再ビルド時に Body から再計算されるためインポートの対象から除外されます。
+     *
+     * @param Response $response インポートする Response オブジェクト
+     */
+    private function importResponse(Response $response): void
+    {
+        $body = $response->getBody();
+        if ($body !== EmptyBody::getInstance()) {
+            $this->body = $body;
+        }
+
+        $ignoreList = ["Content-Type", "Content-Length"];
+        foreach ($response->getHeaderList() as $header) {
+            if (!in_array($header->getName(), $ignoreList)) {
+                $this->setHeader($header);
+            }
+        }
+
+        $this->status     = $response->getStatus();
+        $this->cookieList = $response->getCookieList();
     }
 
     /**
