@@ -95,4 +95,16 @@ class ResponseBuilderTest extends TestCase
         $this->assertSame($obj, $obj->setCookie("var1", "hoge")->setCookie("var2", "fuga"));
         $this->assertEquals($expected, $obj->getCookieList());
     }
+
+    /**
+     * Response インスタンスが正しく構築されることを確認します。
+     *
+     * @covers ::__construct
+     * @covers ::build
+     */
+    public function testBuild(): void
+    {
+        $obj = new ResponseBuilder();
+        $this->assertInstanceOf(Response::class, $obj->build());
+    }
 }

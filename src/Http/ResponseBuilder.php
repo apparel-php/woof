@@ -155,4 +155,14 @@ class ResponseBuilder
     {
         return $this->cookieList;
     }
+
+    /**
+     * このオブジェクトの設定内容に基づいて Response インスタンスを生成します。
+     *
+     * @return Response 構築されたレスポンスオブジェクト
+     */
+    public function build(): Response
+    {
+        return Response::newInstance($this);
+    }
 }
