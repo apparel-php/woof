@@ -209,4 +209,14 @@ class SessionStorageBuilder
     {
         return $this->random ?? DefaultRandom::getInstance();
     }
+
+    /**
+     * このビルダーの設定内容に基づいて SessionStorage インスタンスを構築します。
+     *
+     * @return SessionStorage 構築されたストレージオブジェクト
+     */
+    public function build(): SessionStorage
+    {
+        return SessionStorage::newInstance($this);
+    }
 }
