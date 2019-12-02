@@ -97,4 +97,14 @@ class WebEnvironmentBuilder extends EnvironmentBuilder
     {
         return $this->headerParser;
     }
+
+    /**
+     * このオブジェクトの設定内容に基づいて WebEnvironment インスタンスを構築します。
+     *
+     * @return WebEnvironment 構築された WebEnvironment オブジェクト
+     */
+    public function build(): WebEnvironment
+    {
+        return WebEnvironment::newInstance($this);
+    }
 }

@@ -58,4 +58,28 @@ class WebEnvironmentBuilderTest extends TestCase
         $this->assertTrue($obj->hasHeaderParser());
         $this->assertSame($hp, $obj->getHeaderParser());
     }
+
+    /**
+     * 必要な情報が設定された状態で、正しく WebEnvironment インスタンスが構築されることを確認します。
+     *
+     * @covers ::build
+     */
+    public function testBuild(): void
+    {
+        $server = [
+            "HTTP_HOST"   => "www.example.com",
+            "REMOTE_ADDR" => "127.0.0.1",
+            "REQUEST_URI" => "/",
+        ];
+        $var = (new VariablesBuilder())
+            ->setServer($server)
+            ->build();
+        $tmpdir = self::TMP_DIR;
+        $obj    = (new WebEnvironmentBuilder())
+            ->setConfigDir($tmpdir)
+            ->setResourcesDir($tmpdir)
+            ->setVariables($var)
+            ->build();
+        $this->assertInstanceOf(WebEnvironment::class, $obj);
+    }
 }
