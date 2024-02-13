@@ -243,7 +243,7 @@ class OperatorTest extends TestCase
         $obj    = $this->createTestObjectWithoutSession();
         $id     = $obj->getSessionObject()->getId();
         $this->assertSame($obj, $obj->saveSession());
-        $this->assertFileNotExists("{$tmpdir}/data01/sessions/sess_{$id}");
+        $this->assertFileDoesNotExist("{$tmpdir}/data01/sessions/sess_{$id}");
     }
 
     /**
