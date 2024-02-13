@@ -170,7 +170,7 @@ class FileHandlerTest extends TestCase
         $tmpdir   = $this->tmpdir;
         $testfile = "{$tmpdir}/test02/newfile.txt";
         $obj      = new FileHandler($tmpdir);
-        $this->assertFileNotExists($testfile);
+        $this->assertFileDoesNotExist($testfile);
         $obj->put("test02/newfile.txt", "This is test");
         $this->assertFileExists($testfile);
         $this->assertSame("This is test", file_get_contents($testfile));
