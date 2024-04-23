@@ -22,14 +22,14 @@ If a feature proposal or code change conflicts with this core concept of "functi
 If you plan to introduce new components or make significant architectural modifications, please open an issue before you start writing code. Let us discuss beforehand how your proposal aligns with Woof's philosophy and how it can advance the project together.
 
 ### 2. Submitting Pull Requests
-- Create a feature-specific topic branch branching off from the master branch.
+- Create a feature-specific topic branch branching off from the main branch.
 - Keep your commit messages clear, concise, and descriptive.
 
 ## Coding Standards
 
 To ensure code readability and consistency across the framework, we require all contributions to follow standard PHP conventions.
 
-- **PSR-12 Coding Style**: All PHP code must strictly adhere to the PSR-12 Coding Style specification.
+- **PSR-12 / PER Coding Style**: All PHP code must strictly adhere to the PSR-12 or PER Coding Style specification.
 
 ## Mandatory Testing
 
