@@ -35,7 +35,7 @@ class Cookie
      * @param string $value Cookie の値
      * @param CookieAttributes|null $attr Cookie の各種属性 (省略時はデフォルトの空属性が適用されます)
      */
-    public function __construct(string $name, string $value, CookieAttributes $attr = null)
+    public function __construct(string $name, string $value, $attr = null)
     {
         $this->name  = $name;
         $this->value = $value;

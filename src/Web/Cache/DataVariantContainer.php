@@ -66,7 +66,7 @@ class DataVariantContainer implements VariantContainer
      * @param Logger|null $logger エラー記録用の Logger (未指定時は NopLogger)
      * @param Clock|null $clock 時刻計算用のクロック (未指定時は DefaultClock インスタンス)
      */
-    public function __construct(DataStorage $storage, string $prefix, string $suffix = "", Logger $logger = null, Clock $clock = null)
+    public function __construct(DataStorage $storage, string $prefix, string $suffix = "", $logger = null, $clock = null)
     {
         $this->storage = $storage;
         $this->prefix  = trim($prefix, "/");

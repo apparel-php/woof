@@ -38,7 +38,7 @@ class StandardLoggerFactory
      * @param DataStorage|null $data ログの保存先となる DataStorage オブジェクト
      * @return Logger 生成された Logger オブジェクト
      */
-    public function create(Config $config, DataStorage $data = null): Logger
+    public function create(Config $config, $data = null): Logger
     {
         if ($data === null || !$config->contains("logger")) {
             return Logger::getNopLogger();

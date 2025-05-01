@@ -73,7 +73,7 @@ class HttpDateFormat
      *
      * @param Clock|null $clock 未指定の場合は DefaultClock が使用されます
      */
-    public function __construct(Clock $clock = null)
+    public function __construct($clock = null)
     {
         $this->clock = $clock ?? DefaultClock::getInstance();
     }

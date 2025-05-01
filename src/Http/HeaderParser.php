@@ -35,7 +35,7 @@ class HeaderParser
      * @param string[] $dNames HTTP-date として扱うヘッダー名の配列 (未指定時はデフォルト値が使用されます)
      * @param HttpDateFormat|null $format 日付解析用のフォーマッタ
      */
-    public function __construct(array $qNames = [], array $dNames = [], HttpDateFormat $format = null)
+    public function __construct(array $qNames = [], array $dNames = [], $format = null)
     {
         $rawQNames = count($qNames) ? $qNames : self::getDefaultQualityValuesNames();
         $rawDNames = count($dNames) ? $dNames : self::getDefaultHttpDateNames();

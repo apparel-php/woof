@@ -49,7 +49,7 @@ class FileSessionContainer implements SessionContainer
      * @param Logger|null $logger エラー記録用の Logger (未指定時は NopLogger)
      * @param Clock|null $clock 時刻計算用のクロック (未指定時は DefaultClock インスタンス)
      */
-    public function __construct(string $dirname, Logger $logger = null, Clock $clock = null)
+    public function __construct(string $dirname, $logger = null, $clock = null)
     {
         $this->handler = new FileHandler($dirname);
         $this->logger  = $logger ?? Logger::getNopLogger();

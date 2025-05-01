@@ -29,7 +29,7 @@ class ShiftedClock implements Clock
      * @param int $diff 基準の時刻から進ませる (正の値) または遅らせる (負の値) 秒数
      * @param Clock|null $original 基準となる時刻を提供する Clock オブジェクト
      */
-    public function __construct(int $diff, Clock $original = null)
+    public function __construct(int $diff, $original = null)
     {
         $this->diff     = (int) $diff;
         $this->original = ($original instanceof Clock) ? $original : DefaultClock::getInstance();

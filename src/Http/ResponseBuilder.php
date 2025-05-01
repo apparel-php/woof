@@ -47,7 +47,7 @@ class ResponseBuilder
      *
      * @param Response|null $response インポート元の Response オブジェクト
      */
-    public function __construct(Response $response = null)
+    public function __construct($response = null)
     {
         $this->headerList = [];
         $this->cookieList = [];
@@ -171,7 +171,7 @@ class ResponseBuilder
      * @param CookieAttributes|null $attr Cookie に付与する属性 (省略時はデフォルトの属性が適用されます)
      * @return ResponseBuilder メソッドチェーンのための自身のインスタンス
      */
-    public function setCookie(string $name, string $value, CookieAttributes $attr = null): self
+    public function setCookie(string $name, string $value, $attr = null): self
     {
         $this->cookieList[$name] = new Cookie($name, $value, $attr);
         return $this;

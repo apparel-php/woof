@@ -105,7 +105,7 @@ class WebEnvironment extends Environment
      * @param HeaderParser|null $parser ヘッダー解析用の HeaderParser
      * @return Request 構築された Request オブジェクト
      */
-    private static function createClientRequest(Variables $var, Logger $logger, HeaderParser $parser = null)
+    private static function createClientRequest(Variables $var, Logger $logger, $parser = null)
     {
         return (new RequestLoader($logger, $parser))->load($var);
     }

@@ -190,7 +190,7 @@ abstract class Environment
      * @return int 生成された乱数値
      * @throws InvalidArgumentException $max に $min よりも小さい値が指定された場合
      */
-    public function rand(int $min = null, int $max = null): int
+    public function rand($min = null, $max = null): int
     {
         // @codeCoverageIgnoreStart
         static $randMax = null;

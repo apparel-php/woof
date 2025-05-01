@@ -39,7 +39,7 @@ class StandardSessionStorageFactory
      * @param Logger|null $logger エラー出力用の Logger
      * @return SessionStorage 構築された SessionStorage オブジェクト
      */
-    public function create(Config $config, DataStorage $data = null, Logger $logger = null): SessionStorage
+    public function create(Config $config, $data = null, $logger = null): SessionStorage
     {
         $sub       = $config->getSubConfig("session");
         $container = $this->createSessionContainer($config, $sub, $data, $logger);
@@ -66,7 +66,7 @@ class StandardSessionStorageFactory
      * @param Logger|null $logger エラー出力用の Logger
      * @return SessionContainer 構築された SessionContainer オブジェクト
      */
-    private function createSessionContainer(Config $config, Config $sub, DataStorage $data = null, Logger $logger = null): SessionContainer
+    private function createSessionContainer(Config $config, Config $sub, $data = null, $logger = null): SessionContainer
     {
         if ($data !== null && $config->contains("session")) {
             $prefix = $sub->getString("dirname", "sessions");

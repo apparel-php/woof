@@ -38,7 +38,7 @@ class HttpDate implements HeaderField
      * @param int $time このシステムのタイムゾーンを基準とした Unix time
      * @param HttpDateFormat|null $format 任意の HttpDateFormat (通常は未指定で構いません)
      */
-    public function __construct(string $name, int $time, HttpDateFormat $format = null)
+    public function __construct(string $name, int $time, $format = null)
     {
         $this->name   = $name;
         $this->time   = $time;
