@@ -15,6 +15,13 @@ use PHPUnit\Framework\TestCase;
 class DefaultLogFormatTest extends TestCase
 {
     /**
+     * php.ini 等であらかじめ設定されているデフォルトのタイムゾーンの設定値です。
+     *
+     * @var string
+     */
+    private $defaultTimezone;
+
+    /**
      * このテストではタイムゾーンを Asia/Tokyo に固定します。
      */
     public function setUp(): void
