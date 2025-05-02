@@ -31,7 +31,7 @@ class RequestLoader
      * @param Logger|null $logger エラー記録用の Logger (未指定時は NopLogger)
      * @param HeaderParser|null $parser ヘッダー解析用のパーサー (未指定時はデフォルトの HeaderParser)
      */
-    public function __construct(Logger $logger = null, HeaderParser $parser = null)
+    public function __construct($logger = null, $parser = null)
     {
         $this->logger = $logger ?? Logger::getNopLogger();
         $this->parser = $parser ?? new HeaderParser();

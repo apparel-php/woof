@@ -66,7 +66,7 @@ class Operator
      * @param WebEnvironment $env この Web アプリケーションの実行環境をあらわす WebEnvironment
      * @param Response|null $response 既存の HTTP レスポンス (指定した場合はその状態を引き継ぎます)
      */
-    public function __construct(Request $request, WebEnvironment $env, Response $response = null)
+    public function __construct(Request $request, WebEnvironment $env, $response = null)
     {
         $this->request = $request;
         $this->env     = $env;
@@ -246,7 +246,7 @@ class Operator
      * @param CookieAttributes|null $attr Cookie の属性
      * @return Operator このオブジェクト自身
      */
-    public function setCookie(string $name, string $value, CookieAttributes $attr = null): self
+    public function setCookie(string $name, string $value, $attr = null): self
     {
         $this->builder->setCookie($name, $value, $attr);
         return $this;
@@ -349,7 +349,7 @@ class Operator
      * @param Locale|null $locale 優先的に使用するエンドユーザーの Locale オブジェクト (未指定の場合は null)
      * @return Locale             解決および連結された Locale オブジェクト
      */
-    public function getLocale(Locale $locale = null): Locale
+    public function getLocale($locale = null): Locale
     {
         return Locale::getRoot()
             ->append($this->resolveUserLocale($locale))
@@ -366,7 +366,7 @@ class Operator
      * @param Locale|null $locale 引数として指定された Locale オブジェクト
      * @return Locale             解決されたエンドユーザーの Locale (見つからなかった場合はルートロケール)
      */
-    private function resolveUserLocale(Locale $locale = null): Locale
+    private function resolveUserLocale($locale = null): Locale
     {
         $root = Locale::getRoot();
         if ($locale !== null && $locale !== $root) {

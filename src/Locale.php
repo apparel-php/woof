@@ -70,7 +70,7 @@ class Locale
      * @param string $variant   バリアント
      * @param Locale|null $next 次に探索する Locale オブジェクト (未指定の場合は null)
      */
-    private function __construct(string $language, string $script, string $region, string $variant, Locale $next = null)
+    private function __construct(string $language, string $script, string $region, string $variant, $next = null)
     {
         $this->language = $language;
         $this->script   = $script;

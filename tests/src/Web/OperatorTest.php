@@ -76,7 +76,7 @@ class OperatorTest extends TestCase
      * @param Logger $logger
      * @return WebEnvironment
      */
-    private function createTestWebEnvironment($confdir = "conf01", Logger $logger = null): WebEnvironment
+    private function createTestWebEnvironment($confdir = "conf01", $logger = null): WebEnvironment
     {
         $server = [
             "HTTP_ACCEPT_ENCODING"   => "gzip, deflate",
@@ -128,7 +128,7 @@ class OperatorTest extends TestCase
      * @param string|null $ifNoneMatch ETag 値 (指定しない場合はヘッダーをセットしません)
      * @return Request
      */
-    private function createRequestWithCache(int $ifModifiedSince = null, string $ifNoneMatch = null): Request
+    private function createRequestWithCache($ifModifiedSince = null, $ifNoneMatch = null): Request
     {
         $builder = (new RequestBuilder())
             ->setScheme("https")
@@ -191,7 +191,7 @@ class OperatorTest extends TestCase
      * @param string|null $ifNoneMatch ETag 値
      * @return Operator
      */
-    private function createTestObjectWithCache(int $ifModifiedSince = null, string $ifNoneMatch = null): Operator
+    private function createTestObjectWithCache($ifModifiedSince = null, $ifNoneMatch = null): Operator
     {
         return new Operator($this->createRequestWithCache($ifModifiedSince, $ifNoneMatch), $this->createTestWebEnvironment());
     }

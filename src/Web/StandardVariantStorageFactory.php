@@ -40,7 +40,7 @@ class StandardVariantStorageFactory
      * @param Logger|null $logger エラー出力用の Logger
      * @return VariantStorage 構築された VariantStorage オブジェクト
      */
-    public function create(Config $config, DataStorage $data = null, Logger $logger = null): VariantStorage
+    public function create(Config $config, $data = null, $logger = null): VariantStorage
     {
         if ($data === null) {
             return (new VariantStorageBuilder())

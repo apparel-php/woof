@@ -86,7 +86,7 @@ class RequestBuilder
      *
      * @param Request|null $request インポート元の Request オブジェクト
      */
-    public function __construct(Request $request = null)
+    public function __construct($request = null)
     {
         $this->headerList = [];
         $this->queryList  = [];

@@ -267,7 +267,7 @@ class Request
      * @param string|null $defaultValue 存在しない場合の代替値
      * @return string|null Cookie の値、または代替値
      */
-    public function getCookie(string $name, string $defaultValue = null)
+    public function getCookie(string $name, $defaultValue = null)
     {
         return $this->cookieList[$name] ?? $defaultValue;
     }

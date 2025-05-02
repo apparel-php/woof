@@ -65,7 +65,7 @@ class Session
      */
     public static function validateId($id): bool
     {
-        return 0 < preg_match("/\\A[0-9a-zA-Z,\\-]+\\z/", $id);
+        return 0 < preg_match("/\\A[0-9a-zA-Z,\\-]+\\z/", (string) $id);
     }
 
     /**

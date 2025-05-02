@@ -75,7 +75,7 @@ class Config
      * @param int|null $max 許容される最大値 (上回った場合はこの値が返されます)
      * @return int 取得した設定値 (整数)
      */
-    public function getInt(string $name, int $defaultValue = 0, int $min = null, int $max = null): int
+    public function getInt(string $name, int $defaultValue = 0, $min = null, $max = null): int
     {
         $result = $this->properties->get($name, $defaultValue);
         $value  = $this->checkNumber($result) ? (int) $result : $defaultValue;
@@ -94,7 +94,7 @@ class Config
      * @param float|null $max 許容される最大値 (上回った場合はこの値が返されます)
      * @return float 取得した設定値 (浮動小数点数)
      */
-    public function getFloat(string $name, float $defaultValue = 0.0, float $min = null, float $max = null): float
+    public function getFloat(string $name, float $defaultValue = 0.0, $min = null, $max = null): float
     {
         $result = $this->properties->get($name, $defaultValue);
         $value  = $this->checkNumber($result) ? (float) $result : $defaultValue;
