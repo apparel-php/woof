@@ -4,6 +4,14 @@ namespace Woof\Http;
 
 /**
  * HTTP の各種応答ステータス (ステータスコードおよび reason-phrase) をあらわすクラスです。
+ *
+ * 本クラスの各種 static メソッド (getOK() など) は、呼び出しごとに常に同一の共有インスタンスを返します。
+ * そのため、ビジネスロジック内で現在セットされているステータスが特定のものかどうかを判定する際、
+ * `===` 演算子を用いた厳密なインスタンス比較が可能です。
+ *
+ * ただし、本クラスを直接 `new` してインスタンスを生成した場合や、
+ * 本クラスの static メソッドに定義されていない独自のステータスを自前で作成して比較する場合には、
+ * インスタンスの参照が異なるため `===` による比較が機能しない点に注意してください。
  */
 class Status
 {
@@ -44,92 +52,111 @@ class Status
     }
 
     /**
-     * 正常終了 (200 OK) をあらわす Status インスタンスを生成して返します。
+     * 指定されたステータスコードおよび文言を持つ、共有の Status インスタンス (シングルトン) を返します。
+     *
+     * @param string $statusCode 3 桁のステータスコード
+     * @param string $reasonPhrase ステータスをあらわすテキスト
+     * @return self 共有の Status オブジェクト
+     */
+    private static function getSharedInstance(string $statusCode, string $reasonPhrase)
+    {
+        // @codeCoverageIgnoreStart
+        static $instances = [];
+        if (!array_key_exists($statusCode, $instances)) {
+            $instances[$statusCode] = new self($statusCode, $reasonPhrase);
+        }
+        // @codeCoverageIgnoreEnd
+
+        return $instances[$statusCode];
+    }
+
+    /**
+     * 正常終了 (200 OK) をあらわす Status インスタンスを返します。
      *
      * @return Status 200 OK の Status オブジェクト
      */
     public static function getOK(): self
     {
-        return new self("200", "OK");
+        return self::getSharedInstance("200", "OK");
     }
 
     /**
-     * 指定された URL が恒久的に移動されたこと (301 Moved Permanently) をあらわす Status インスタンスを生成して返します。
+     * 指定された URL が恒久的に移動されたこと (301 Moved Permanently) をあらわす Status インスタンスを返します。
      *
      * @return Status 301 Moved Permanently の Status オブジェクト
      */
     public static function get301(): self
     {
-        return new self("301", "Moved Permanently");
+        return self::getSharedInstance("301", "Moved Permanently");
     }
 
     /**
-     * POST データの処理後などに一時的なリダイレクトを行うため (302 Found) の Status インスタンスを生成して返します。
+     * POST データの処理後などに一時的なリダイレクトを行うため (302 Found) の Status インスタンスを返します。
      *
      * @return Status 302 Found の Status オブジェクト
      */
     public static function get302(): self
     {
-        return new self("302", "Found");
+        return self::getSharedInstance("302", "Found");
     }
 
     /**
-     * 指定された URL について、最後にクライアントに送信してから変更がないこと (304 Not Modified) をあらわす Status インスタンスを生成して返します。
+     * 指定された URL について、最後にクライアントに送信してから変更がないこと (304 Not Modified) をあらわす Status インスタンスを返します。
      *
      * @return Status 304 Not Modified の Status オブジェクト
      */
     public static function get304(): self
     {
-        return new self("304", "Not Modified");
+        return self::getSharedInstance("304", "Not Modified");
     }
 
     /**
-     * 受け取った HTTP リクエストが不正であること (400 Bad Request) をあらわす Status インスタンスを生成して返します。
+     * 受け取った HTTP リクエストが不正であること (400 Bad Request) をあらわす Status インスタンスを返します。
      *
      * @return Status 400 Bad Request の Status オブジェクト
      */
     public static function get400(): self
     {
-        return new self("400", "Bad Request");
+        return self::getSharedInstance("400", "Bad Request");
     }
 
     /**
-     * 指定された URL へのアクセスに認証が必要であること (401 Unauthorized) をあらわす Status インスタンスを生成して返します。
+     * 指定された URL へのアクセスに認証が必要であること (401 Unauthorized) をあらわす Status インスタンスを返します。
      *
      * @return Status 401 Unauthorized の Status オブジェクト
      */
     public static function get401(): self
     {
-        return new self("401", "Unauthorized");
+        return self::getSharedInstance("401", "Unauthorized");
     }
 
     /**
-     * 指定された URL へのアクセス権限がないこと (403 Forbidden) をあらわす Status インスタンスを生成して返します。
+     * 指定された URL へのアクセス権限がないこと (403 Forbidden) をあらわす Status インスタンスを返します。
      *
      * @return Status 403 Forbidden の Status オブジェクト
      */
     public static function get403(): self
     {
-        return new self("403", "Forbidden");
+        return self::getSharedInstance("403", "Forbidden");
     }
 
     /**
-     * 指定された URL (リソース) が存在しないこと (404 File Not Found) をあらわす Status インスタンスを生成して返します。
+     * 指定された URL (リソース) が存在しないこと (404 File Not Found) をあらわす Status インスタンスを返します。
      *
      * @return Status 404 File Not Found の Status オブジェクト
      */
     public static function get404(): self
     {
-        return new self("404", "File Not Found");
+        return self::getSharedInstance("404", "File Not Found");
     }
 
     /**
-     * サーバー側で何らかのエラーが発生したこと (500 Internal Server Error) をあらわす Status インスタンスを生成して返します。
+     * サーバー側で何らかのエラーが発生したこと (500 Internal Server Error) をあらわす Status インスタンスを返します。
      *
      * @return Status 500 Internal Server Error の Status オブジェクト
      */
     public static function get500(): self
     {
-        return new self("500", "Internal Server Error");
+        return self::getSharedInstance("500", "Internal Server Error");
     }
 }

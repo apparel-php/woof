@@ -42,7 +42,7 @@ class ResponseTest extends TestCase
         $status  = Status::get404();
         $builder = new ResponseBuilder();
         $obj1    = $builder->build();
-        $this->assertEquals(Status::getOK(), $obj1->getStatus());
+        $this->assertSame(Status::getOK(), $obj1->getStatus());
         $obj2    = $builder->setStatus($status)->build();
         $this->assertSame($status, $obj2->getStatus());
     }
