@@ -229,6 +229,19 @@ class FileHandler
     }
 
     /**
+     * 指定されたファイルのサイズ (バイト数) を取得します。
+     * ファイルが存在しない場合やディレクトリの場合は 0 を返します。
+     *
+     * @param string $path 対象となるファイルの相対パス
+     * @return int ファイルサイズ (バイト数)
+     */
+    public function getSize(string $path): int
+    {
+        $fullpath = $this->formatFullpath($path);
+        return is_file($fullpath) ? (int) filesize($fullpath) : 0;
+    }
+
+    /**
      * 指定されたパスのファイルを削除します。
      *
      * @param string $path 対象となるファイルの相対パス
