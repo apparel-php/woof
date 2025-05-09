@@ -100,4 +100,12 @@ interface DataStorage
      * @return bool 削除に成功した場合に true
      */
     public function remove(string $key): bool;
+
+    /**
+     * 指定されたキーに相当するデータを、直接クライアントに送信 (出力) します。
+     *
+     * @param string $key 対象となるデータのキー
+     * @return bool 送信に成功した場合に true
+     */
+    public function sendOutput(string $key): bool;
 }

@@ -138,4 +138,15 @@ class FileDataStorage implements DataStorage
     {
         return $this->handler->remove($key);
     }
+
+    /**
+     * 指定されたパスのファイルを直接クライアントに送信 (出力) します。
+     *
+     * @param string $key 対象となるファイルの相対パス (キー)
+     * @return bool 送信に成功した場合に true
+     */
+    public function sendOutput(string $key): bool
+    {
+        return $this->handler->sendOutput($key);
+    }
 }
