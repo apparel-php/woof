@@ -174,4 +174,16 @@ class DataVariantContainer implements VariantContainer
 
         return $result;
     }
+
+    /**
+     * 指定された ID のバリアントのコンテンツを直接クライアントに送信 (出力) します。
+     *
+     * @param string $id 送信するバリアントの ID
+     * @return bool 送信に成功した場合は true
+     */
+    public function sendOutput(string $id): bool
+    {
+        $key = $this->formatKey($id);
+        return $this->storage->sendOutput($key);
+    }
 }

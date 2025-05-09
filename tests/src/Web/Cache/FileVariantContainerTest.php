@@ -221,4 +221,24 @@ class FileVariantContainerTest extends TestCase
         $logContent = file_get_contents($logFile);
         $this->assertStringContainsString("Expired variant cache file deleted: '{$cachedir}/{$expiredId}.dat'", $logContent);
     }
+
+    /**
+     * 指定されたバリアントが存在する場合はその内容を標準出力に送信して true を返し、
+     * 存在しない場合は false を返すことを確認します。
+     *
+     * @covers ::sendOutput
+     */
+    public function testSendOutput(): void
+    {
+        $cachedir  = "{$this->tmpdir}/cache01";
+        $container = new FileVariantContainer($cachedir);
+
+        ob_start();
+        $result = $container->sendOutput("validvariant123");
+        $output = ob_get_clean();
+
+        $this->assertTrue($result);
+        $this->assertSame("test data", trim($output));
+        $this->assertFalse($container->sendOutput("notfound"));
+    }
 }
