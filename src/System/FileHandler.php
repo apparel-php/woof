@@ -239,4 +239,16 @@ class FileHandler
         $fullpath = $this->formatFullpath($path);
         return is_file($fullpath) ? unlink($fullpath) : false;
     }
+
+    /**
+     * 指定されたファイルの内容を直接クライアントに送信します。
+     *
+     * @param string $path 対象となるファイルの相対パス
+     * @return bool 送信に成功した場合に true
+     */
+    public function sendOutput(string $path): bool
+    {
+        $fullpath = $this->formatFullpath($path);
+        return is_file($fullpath) ? (readfile($fullpath) !== false) : false;
+    }
 }
