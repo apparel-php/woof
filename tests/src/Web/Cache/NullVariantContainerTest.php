@@ -73,6 +73,17 @@ class NullVariantContainerTest extends TestCase
     }
 
     /**
+     * 常に空文字列を返すことを確認します。
+     *
+     * @covers ::getContent
+     */
+    public function testGetContent(): void
+    {
+        $obj = NullVariantContainer::getInstance();
+        $this->assertSame("", $obj->getContent("dummy"));
+    }
+
+    /**
      * 常に false を返すことを確認します。
      *
      * @covers ::sendOutput

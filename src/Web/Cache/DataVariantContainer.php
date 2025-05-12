@@ -176,6 +176,18 @@ class DataVariantContainer implements VariantContainer
     }
 
     /**
+     * 指定された ID のバリアントのコンテンツを文字列として取得します。
+     *
+     * @param string $id 対象のバリアントの ID
+     * @return string コンテンツの文字列
+     */
+    public function getContent(string $id): string
+    {
+        $key = $this->formatKey($id);
+        return $this->storage->get($key);
+    }
+
+    /**
      * 指定された ID のバリアントのコンテンツを直接クライアントに送信 (出力) します。
      *
      * @param string $id 送信するバリアントの ID

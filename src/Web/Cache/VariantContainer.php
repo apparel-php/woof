@@ -46,6 +46,14 @@ interface VariantContainer
     public function cleanExpiredVariants(int $maxAge): int;
 
     /**
+     * 指定された ID のバリアントのコンテンツを文字列として取得します。
+     *
+     * @param string $id 対象のバリアントの ID
+     * @return string コンテンツの文字列
+     */
+    public function getContent(string $id): string;
+
+    /**
      * 指定された ID のバリアントのコンテンツを直接クライアントに送信 (出力) します。
      *
      * @param string $id 送信するバリアントの ID

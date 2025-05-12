@@ -199,6 +199,22 @@ class DataVariantContainerTest extends TestCase
     }
 
     /**
+     * 指定されたバリアントが存在する場合はその内容を文字列で返し、存在しない場合は空文字列を返すことを確認します。
+     *
+     * @covers ::getContent
+     */
+    public function testGetContent(): void
+    {
+        $container = new DataVariantContainer($this->storage, "cache01", ".dat");
+        $id        = "contenttarget123";
+        $content   = "Sample Data";
+        $container->save($id, $content);
+
+        $this->assertSame($content, $container->getContent($id));
+        $this->assertSame("", $container->getContent("notfound"));
+    }
+
+    /**
      * 指定されたバリアントが存在する場合はその内容を標準出力に送信して true を返し、
      * 存在しない場合は false を返すことを確認します。
      *
