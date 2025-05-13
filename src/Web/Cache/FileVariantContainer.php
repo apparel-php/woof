@@ -124,6 +124,7 @@ class FileVariantContainer implements VariantContainer
         }
 
         $content = $this->handler->get($filename);
+        $size    = $this->handler->getSize($filename);
         $mtime   = $this->handler->getModifiedTime($filename);
 
         // @codeCoverageIgnoreStart
@@ -132,7 +133,7 @@ class FileVariantContainer implements VariantContainer
         }
         // @codeCoverageIgnoreEnd
 
-        return new Variant($id, $content, $mtime);
+        return new Variant($id, $content, $size, $mtime);
     }
 
     /**

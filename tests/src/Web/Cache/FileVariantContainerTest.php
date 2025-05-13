@@ -120,7 +120,7 @@ class FileVariantContainerTest extends TestCase
         $cachedir = "{$this->tmpdir}/cache01";
         $id       = "loadtarget123";
         $file     = "{$cachedir}/{$id}.dat";
-        $content  = "Lorem Ipsum Cache Content";
+        $content  = "Lorem Ipsum Cache Content\n";
         $mtime    = 1555555555;
         touch($file, $mtime);
 
@@ -129,7 +129,8 @@ class FileVariantContainerTest extends TestCase
 
         $this->assertInstanceOf(Variant::class, $variant);
         $this->assertSame($id, $variant->getId());
-        $this->assertSame($content, trim($variant->getContent()));
+        $this->assertSame($content, $variant->getContent());
+        $this->assertSame(strlen($content), $variant->getSize());
         $this->assertSame($mtime, $variant->getLastModified());
     }
 

@@ -141,11 +141,13 @@ class DataVariantContainerTest extends TestCase
     public function testLoad(): void
     {
         $now       = 1555555555;
+        $content   = "load target content\n";
         $container = new DataVariantContainer($this->storage, "cache01", ".dat", null, new FixedClock($now));
         $variant   = $container->load("loadtarget123");
 
         $this->assertSame("loadtarget123", $variant->getId());
-        $this->assertSame("load target content", trim($variant->getContent()));
+        $this->assertSame($content, $variant->getContent());
+        $this->assertSame(strlen($content), $variant->getSize());
         $this->assertSame($now, $variant->getLastModified());
     }
 

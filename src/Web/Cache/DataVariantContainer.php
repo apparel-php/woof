@@ -143,6 +143,7 @@ class DataVariantContainer implements VariantContainer
         }
 
         $content = $this->storage->get($key);
+        $size    = $this->storage->getSize($key);
         $mtime   = $this->storage->getModifiedTime($key);
 
         // @codeCoverageIgnoreStart
@@ -151,7 +152,7 @@ class DataVariantContainer implements VariantContainer
         }
         // @codeCoverageIgnoreEnd
 
-        return new Variant($id, $content, $mtime);
+        return new Variant($id, $content, $size, $mtime);
     }
 
     /**

@@ -84,6 +84,6 @@ class VariantBody implements Body
      */
     public function getContentLength(): int
     {
-        return strlen($this->variant->getContent());
+        return $this->variant->getSize();
     }
 }

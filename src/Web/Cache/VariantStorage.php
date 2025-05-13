@@ -175,7 +175,7 @@ class VariantStorage
         } else {
             $content = $body->getOutput();
             $container->save($id, $content);
-            $variant = new Variant($id, $content, $this->clock->getTime());
+            $variant = new Variant($id, $content, strlen($content), $this->clock->getTime());
         }
 
         $this->variants[$id] = $variant;
