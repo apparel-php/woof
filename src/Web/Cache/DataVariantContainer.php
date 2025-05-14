@@ -142,9 +142,8 @@ class DataVariantContainer implements VariantContainer
             throw new LogicException("Variant data not found for ID: '{$id}'");
         }
 
-        $content = $this->storage->get($key);
-        $size    = $this->storage->getSize($key);
-        $mtime   = $this->storage->getModifiedTime($key);
+        $size  = $this->storage->getSize($key);
+        $mtime = $this->storage->getModifiedTime($key);
 
         // @codeCoverageIgnoreStart
         if ($mtime === 0) {
@@ -152,7 +151,7 @@ class DataVariantContainer implements VariantContainer
         }
         // @codeCoverageIgnoreEnd
 
-        return new Variant($id, $content, $size, $mtime);
+        return new Variant($id, $size, $mtime);
     }
 
     /**

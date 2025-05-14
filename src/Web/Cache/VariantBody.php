@@ -54,7 +54,7 @@ class VariantBody implements Body
      */
     public function getOutput(): string
     {
-        return $this->variant->getContent();
+        return $this->container->getContent($this->variant->getId());
     }
 
     /**

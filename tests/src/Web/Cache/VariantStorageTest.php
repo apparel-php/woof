@@ -286,7 +286,7 @@ class VariantStorageTest extends TestCase
         $variant = $obj->fetchVariant($body);
         $this->assertTrue(self::$renderCalled);
         $this->assertSame($id, $variant->getId());
-        $this->assertSame("Rendered Content: miss_test", $variant->getContent());
+        $this->assertSame(strlen("Rendered Content: miss_test"), $variant->getSize());
         $this->assertSame(1555555555, $variant->getLastModified());
         $this->assertFileExists("{$this->tmpdir}/{$id}.dat");
     }
@@ -320,14 +320,14 @@ class VariantStorageTest extends TestCase
         $variant = $obj->fetchVariant($body);
 
         $this->assertSame($id, $variant->getId());
-        $this->assertSame($cachedContent, $variant->getContent());
+        $this->assertSame(strlen($cachedContent), $variant->getSize());
         $this->assertFalse(self::$renderCalled);
     }
 
     /**
      * fetchVariant() で一度ロードされたバリアントはメモリにキャッシュされることにより、
      * 二度目の呼び出しで同一のインスタンスが返ることや、ファイルシステムへアクセスしないことを確認します。
-     *　
+     *
      * @covers ::fetchVariant
      */
     public function testFetchVariantMemoryCache(): void

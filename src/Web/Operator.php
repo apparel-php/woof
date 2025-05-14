@@ -13,11 +13,11 @@ use Woof\Http\Response\Body;
 use Woof\Http\Response\CookieAttributes;
 use Woof\Http\Response\CookieAttributesBuilder;
 use Woof\Http\Response\EmptyBody;
-use Woof\Http\Response\TextBody;
 use Woof\Http\ResponseBuilder;
 use Woof\Http\Status;
 use Woof\Http\TextField;
 use Woof\Locale;
+use Woof\Web\Cache\VariantBody;
 
 /**
  * Web アプリケーション (Controller) 内で HTTP レスポンスを構築するまでの操作を統括するクラスです。
@@ -479,7 +479,7 @@ class Operator
                 ->build();
         } else {
             return $builder
-                ->setBody(new TextBody($variant->getContent(), $body->getContentType()))
+                ->setBody(new VariantBody($storage->getVariantContainer(), $variant, $body->getContentType()))
                 ->build();
         }
     }

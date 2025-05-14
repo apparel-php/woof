@@ -44,9 +44,12 @@ class VariantBodyTest extends TestCase
      */
     public function testProperties(): void
     {
+        $id        = "test1234";
         $content   = "dummy stream content";
-        $variant   = new Variant("test1234", $content, strlen($content), 1600000000);
-        $container = NullVariantContainer::getInstance();
+        $mtime     = 1600000000;
+        $container = new FileVariantContainer($this->tmpdir);
+        $container->save($id, $content);
+        $variant   = new Variant($id, strlen($content), $mtime);
         $obj       = new VariantBody($container, $variant, "text/plain");
 
         $this->assertSame($content, $obj->getOutput());
@@ -67,7 +70,7 @@ class VariantBodyTest extends TestCase
         $mtime     = 1600000000;
         $container = new FileVariantContainer($this->tmpdir);
         $container->save($id, $content);
-        $variant   = new Variant($id, $content, strlen($content), $mtime);
+        $variant   = new Variant($id, strlen($content), $mtime);
         $obj       = new VariantBody($container, $variant, "text/plain");
 
         // sendOutput() によってコンテンツが標準出力に送信されるかを検証します

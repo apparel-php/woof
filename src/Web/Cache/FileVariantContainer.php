@@ -123,9 +123,8 @@ class FileVariantContainer implements VariantContainer
             throw new LogicException("Variant file not found for ID: '{$id}'");
         }
 
-        $content = $this->handler->get($filename);
-        $size    = $this->handler->getSize($filename);
-        $mtime   = $this->handler->getModifiedTime($filename);
+        $size  = $this->handler->getSize($filename);
+        $mtime = $this->handler->getModifiedTime($filename);
 
         // @codeCoverageIgnoreStart
         if ($mtime === 0) {
@@ -133,7 +132,7 @@ class FileVariantContainer implements VariantContainer
         }
         // @codeCoverageIgnoreEnd
 
-        return new Variant($id, $content, $size, $mtime);
+        return new Variant($id, $size, $mtime);
     }
 
     /**

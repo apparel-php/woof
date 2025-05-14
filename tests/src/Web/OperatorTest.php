@@ -23,6 +23,7 @@ use Woof\Log\LoggerBuilder;
 use Woof\Resources;
 use Woof\System\FixedClock;
 use Woof\System\VariablesBuilder;
+use Woof\Web\Cache\VariantBody;
 
 /**
  * Operator のテストです。
@@ -738,9 +739,9 @@ class OperatorTest extends TestCase
             ->build();
         $this->assertEquals(Status::getOK(), $res->getStatus());
 
-        // ViewBody がレンダリング結果の TextBody に置換されていることを確認します
+        // ViewBody がレンダリング結果の VariantBody に置換されていることを確認します
         $body = $res->getBody();
-        $this->assertInstanceOf(TextBody::class, $body);
+        $this->assertInstanceOf(VariantBody::class, $body);
         $this->assertSame("Lorem Ipsum", $body->getOutput());
         $this->assertSame("text/plain", $body->getContentType());
 

@@ -146,7 +146,6 @@ class DataVariantContainerTest extends TestCase
         $variant   = $container->load("loadtarget123");
 
         $this->assertSame("loadtarget123", $variant->getId());
-        $this->assertSame($content, $variant->getContent());
         $this->assertSame(strlen($content), $variant->getSize());
         $this->assertSame($now, $variant->getLastModified());
     }
@@ -225,13 +224,16 @@ class DataVariantContainerTest extends TestCase
     public function testSendOutput(): void
     {
         $container = new DataVariantContainer($this->storage, "cache01", ".dat");
+        $id        = "validvariant123";
+        $content   = "valid content";
+        $container->save($id, $content);
 
         ob_start();
-        $result = $container->sendOutput("validvariant123");
+        $result = $container->sendOutput($id);
         $output = ob_get_clean();
 
         $this->assertTrue($result);
-        $this->assertSame("valid content", trim($output));
+        $this->assertSame($content, trim($output));
         $this->assertFalse($container->sendOutput("notfound"));
     }
 }

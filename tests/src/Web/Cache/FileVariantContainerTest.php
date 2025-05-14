@@ -129,7 +129,6 @@ class FileVariantContainerTest extends TestCase
 
         $this->assertInstanceOf(Variant::class, $variant);
         $this->assertSame($id, $variant->getId());
-        $this->assertSame($content, $variant->getContent());
         $this->assertSame(strlen($content), $variant->getSize());
         $this->assertSame($mtime, $variant->getLastModified());
     }
@@ -249,14 +248,17 @@ class FileVariantContainerTest extends TestCase
     public function testSendOutput(): void
     {
         $cachedir  = "{$this->tmpdir}/cache01";
+        $id        = "validvariant123";
+        $content   = "test data";
         $container = new FileVariantContainer($cachedir);
+        $container->save($id, $content);
 
         ob_start();
-        $result = $container->sendOutput("validvariant123");
+        $result = $container->sendOutput($id);
         $output = ob_get_clean();
 
         $this->assertTrue($result);
-        $this->assertSame("test data", trim($output));
+        $this->assertSame($content, trim($output));
         $this->assertFalse($container->sendOutput("notfound"));
     }
 }
