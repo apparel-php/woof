@@ -13,11 +13,11 @@ use Woof\Http\Response\Body;
 use Woof\Http\Response\CookieAttributes;
 use Woof\Http\Response\CookieAttributesBuilder;
 use Woof\Http\Response\EmptyBody;
-use Woof\Http\Response\TextBody;
 use Woof\Http\ResponseBuilder;
 use Woof\Http\Status;
 use Woof\Http\TextField;
 use Woof\Locale;
+use Woof\Web\Cache\VariantBody;
 
 /**
  * Web アプリケーション (Controller) 内で HTTP レスポンスを構築するまでの操作を統括するクラスです。
@@ -467,20 +467,22 @@ class Operator
         $storage = $this->env->getVariantStorage();
         $body    = $builder->getBody();
         $variant = $storage->fetchVariant($body);
+        $isOK    = $builder->getStatus() === Status::getOK();
 
-        $builder
-            ->setHeader(new TextField("ETag", $variant->getId()))
-            ->setHeader(new HttpDate("Last-Modified", $variant->getLastModified()));
-
-        if ($this->checkNotModified($variant->getLastModified(), $variant->getId())) {
-            return $builder
-                ->setStatus(Status::get304())
-                ->setBody(EmptyBody::getInstance())
-                ->build();
-        } else {
-            return $builder
-                ->setBody(new TextBody($variant->getContent(), $body->getContentType()))
-                ->build();
+        if ($isOK) {
+            $builder
+                ->setHeader(new TextField("ETag", $variant->getId()))
+                ->setHeader(new HttpDate("Last-Modified", $variant->getLastModified()));
         }
+
+        if ($isOK && $this->checkNotModified($variant->getLastModified(), $variant->getId())) {
+            $builder
+                ->setStatus(Status::get304())
+                ->setBody(EmptyBody::getInstance());
+        } else {
+            $builder->setBody(new VariantBody($storage->getVariantContainer(), $variant, $body->getContentType()));
+        }
+
+        return $builder->build();
     }
 }

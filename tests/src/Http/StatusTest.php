@@ -15,108 +15,135 @@ class StatusTest extends TestCase
      * @covers ::__construct
      * @covers ::format
      */
-    public function testFormat()
+    public function testFormat(): void
     {
         $obj = new Status("500", "Internal Server Error");
         $this->assertSame("HTTP/1.1 500 Internal Server Error", $obj->format());
     }
 
     /**
-     * 200 OK の Status オブジェクトが正しく生成されることを確認します。
+     * 200 OK をあらわす共有の Status オブジェクトが正しく取得できることを確認します。
      *
      * @covers ::getOK
+     * @covers ::<private>
      */
-    public function testGetOK()
+    public function testGetOK(): void
     {
-        $expected = new Status("200", "OK");
-        $this->assertEquals($expected, Status::getOK());
+        $obj1 = Status::getOK();
+        $obj2 = Status::getOK();
+        $this->assertEquals(new Status("200", "OK"), $obj1);
+        $this->assertSame($obj1, $obj2);
     }
 
     /**
-     * 301 Moved Permanently の Status オブジェクトが正しく生成されることを確認します。
+     * 301 Moved Permanently をあらわす共有の Status オブジェクトが正しく取得できることを確認します。
      *
      * @covers ::get301
+     * @covers ::<private>
      */
-    public function testGet301()
+    public function testGet301(): void
     {
-        $expected = new Status("301", "Moved Permanently");
-        $this->assertEquals($expected, Status::get301());
+        $obj1 = Status::get301();
+        $obj2 = Status::get301();
+        $this->assertEquals(new Status("301", "Moved Permanently"), $obj1);
+        $this->assertSame($obj1, $obj2);
     }
 
     /**
-     * 302 Found の Status オブジェクトが正しく生成されることを確認します。
+     * 302 Found をあらわす共有の Status オブジェクトが正しく取得できることを確認します。
      *
      * @covers ::get302
+     * @covers ::<private>
      */
-    public function testGet302()
+    public function testGet302(): void
     {
-        $expected = new Status("302", "Found");
-        $this->assertEquals($expected, Status::get302());
+        $obj1 = Status::get302();
+        $obj2 = Status::get302();
+        $this->assertEquals(new Status("302", "Found"), $obj1);
+        $this->assertSame($obj1, $obj2);
     }
 
     /**
-     * 304 Not Modified の Status オブジェクトが正しく生成されることを確認します。
+     * 304 Not Modified をあらわす共有の Status オブジェクトが正しく取得できることを確認します。
      *
      * @covers ::get304
+     * @covers ::<private>
      */
-    public function testGet304()
+    public function testGet304(): void
     {
-        $expected = new Status("304", "Not Modified");
-        $this->assertEquals($expected, Status::get304());
+        $obj1 = Status::get304();
+        $obj2 = Status::get304();
+        $this->assertEquals(new Status("304", "Not Modified"), $obj1);
+        $this->assertSame($obj1, $obj2);
     }
 
     /**
-     * 400 Bad Request の Status オブジェクトが正しく生成されることを確認します。
+     * 400 Bad Request をあらわす共有の Status オブジェクトが正しく取得できることを確認します。
      *
      * @covers ::get400
+     * @covers ::<private>
      */
-    public function testGet400()
+    public function testGet400(): void
     {
-        $expected = new Status("400", "Bad Request");
-        $this->assertEquals($expected, Status::get400());
+        $obj1 = Status::get400();
+        $obj2 = Status::get400();
+        $this->assertEquals(new Status("400", "Bad Request"), $obj1);
+        $this->assertSame($obj1, $obj2);
     }
 
     /**
-     * 401 Unauthorized の Status オブジェクトが正しく生成されることを確認します。
+     * 401 Unauthorized をあらわす共有の Status オブジェクトが正しく取得できることを確認します。
      *
      * @covers ::get401
+     * @covers ::<private>
      */
-    public function testGet401()
+    public function testGet401(): void
     {
-        $expected = new Status("401", "Unauthorized");
-        $this->assertEquals($expected, Status::get401());
+        $obj1 = Status::get401();
+        $obj2 = Status::get401();
+        $this->assertEquals(new Status("401", "Unauthorized"), $obj1);
+        $this->assertSame($obj1, $obj2);
     }
 
     /**
-     * 403 Forbidden の Status オブジェクトが正しく生成されることを確認します。
+     * 403 Forbidden をあらわす共有の Status オブジェクトが正しく取得できることを確認します。
      *
      * @covers ::get403
+     * @covers ::<private>
      */
-    public function testGet403()
+    public function testGet403(): void
     {
-        $expected = new Status("403", "Forbidden");
-        $this->assertEquals($expected, Status::get403());
+        $obj1 = Status::get403();
+        $obj2 = Status::get403();
+        $this->assertEquals(new Status("403", "Forbidden"), $obj1);
+        $this->assertSame($obj1, $obj2);
     }
 
     /**
-     * 404 File Not Found の Status オブジェクトが正しく生成されることを確認します。
+     * 404 File Not Found をあらわす共有の Status オブジェクトが正しく取得できることを確認します。
      *
      * @covers ::get404
+     * @covers ::<private>
      */
-    public function testGet404()
+    public function testGet404(): void
     {
-        $expected = new Status("404", "File Not Found");
-        $this->assertEquals($expected, Status::get404());
+        $obj1 = Status::get404();
+        $obj2 = Status::get404();
+        $this->assertEquals(new Status("404", "File Not Found"), $obj1);
+        $this->assertSame($obj1, $obj2);
     }
 
     /**
-     * 500 Internal Server Error の Status オブジェクトが正しく生成されることを確認します。
+     * 500 Internal Server Error をあらわす共有の Status オブジェクトが正しく取得できることを確認します。
      *
      * @covers ::get500
+     * @covers ::<private>
      */
-    public function testGet500()
+    public function testGet500(): void
     {
-        $expected = new Status("500", "Internal Server Error");
-        $this->assertEquals($expected, Status::get500());
+        $obj1 = Status::get500();
+        $obj2 = Status::get500();
+        $this->assertEquals(new Status("500", "Internal Server Error"), $obj1);
+        $this->assertSame($obj1, $obj2);
     }
 }

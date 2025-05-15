@@ -17,11 +17,11 @@ class Variant
     private $id;
 
     /**
-     * キャッシュされたコンテンツの内容です。
+     * キャッシュされたコンテンツのサイズ (バイト数) です。
      *
-     * @var string
+     * @var int
      */
-    private $content;
+    private $size;
 
     /**
      * コンテンツの最終更新日時 (Unix time) です。
@@ -31,22 +31,22 @@ class Variant
     private $mtime;
 
     /**
-     * 指定された ID, 内容, 最終更新日時を持つ Variant オブジェクトを構築します。
+     * 指定された ID, サイズ, 最終更新日時を持つ Variant オブジェクトを構築します。
      *
-     * @param string $id      バリアント ID (半角小文字の英数字のみ)
-     * @param string $content キャッシュされたコンテンツ内容
-     * @param int    $mtime   最終更新日時 (Unix time)
+     * @param string $id    バリアント ID (半角小文字の英数字のみ)
+     * @param int    $size  キャッシュされたコンテンツのサイズ
+     * @param int    $mtime 最終更新日時 (Unix time)
      * @throws InvalidArgumentException ID の形式が不正な場合
      */
-    public function __construct(string $id, string $content, int $mtime)
+    public function __construct(string $id, int $size, int $mtime)
     {
         if (!preg_match("/\\A[a-z0-9]+\\z/", $id)) {
             throw new InvalidArgumentException("Invalid variant ID format: '{$id}'");
         }
 
-        $this->id      = $id;
-        $this->content = $content;
-        $this->mtime   = $mtime;
+        $this->id    = $id;
+        $this->size  = $size;
+        $this->mtime = $mtime;
     }
 
     /**
@@ -60,13 +60,13 @@ class Variant
     }
 
     /**
-     * キャッシュされたコンテンツ内容を取得します。
+     * キャッシュされたコンテンツのサイズ (バイト数) を取得します。
      *
-     * @return string 保持しているキャッシュコンテンツの文字列
+     * @return int コンテンツのサイズ
      */
-    public function getContent(): string
+    public function getSize(): int
     {
-        return $this->content;
+        return $this->size;
     }
 
     /**

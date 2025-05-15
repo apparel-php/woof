@@ -89,6 +89,15 @@ interface DataStorage
     public function setModifiedTime(string $key, int $time): bool;
 
     /**
+     * 指定されたキーに相当するデータのサイズ (バイト数) を取得します。
+     * データが存在しない場合やサイズが取得できない場合は 0 を返します。
+     *
+     * @param string $key 取得したいデータのキー
+     * @return int データのサイズ (バイト数)
+     */
+    public function getSize(string $key): int;
+
+    /**
      * 指定されたキーに相当するデータを削除します。
      * 成功した場合は true、下記の理由などにより失敗した場合は false を返します。
      *
@@ -100,4 +109,12 @@ interface DataStorage
      * @return bool 削除に成功した場合に true
      */
     public function remove(string $key): bool;
+
+    /**
+     * 指定されたキーに相当するデータを、直接クライアントに送信 (出力) します。
+     *
+     * @param string $key 対象となるデータのキー
+     * @return bool 送信に成功した場合に true
+     */
+    public function sendOutput(string $key): bool;
 }

@@ -263,6 +263,22 @@ class FileHandlerTest extends TestCase
     }
 
     /**
+     * ファイルが存在する場合はそのサイズを返し、存在しない場合は 0 を返すことを確認します。
+     *
+     * @covers ::getSize
+     */
+    public function testGetSize(): void
+    {
+        $tmpdir = $this->tmpdir;
+        $obj    = new FileHandler($tmpdir);
+
+        $targetFile = "{$tmpdir}/test01/sample.txt";
+        $expected   = filesize($targetFile);
+        $this->assertSame($expected, $obj->getSize("test01/sample.txt"));
+        $this->assertSame(0, $obj->getSize("test01/notfound.txt"));
+    }
+
+    /**
      * 指定したファイルが削除できることと、存在しない場合やディレクトリの場合は false が返されることを確認します。
      *
      * @covers ::__construct
@@ -278,5 +294,25 @@ class FileHandlerTest extends TestCase
         $this->assertFileDoesNotExist("{$tmpdir}/{$targetFile}");
         $this->assertFalse($obj->remove("notfound.txt"));
         $this->assertFalse($obj->remove("test01"));
+    }
+
+    /**
+     * ファイルが存在する場合はその内容を標準出力に出力して true を返し、
+     * 存在しない場合は何もせずに false を返すことを確認します。
+     *
+     * @covers ::sendOutput
+     */
+    public function testSendOutput(): void
+    {
+        $tmpdir = $this->tmpdir;
+        $obj    = new FileHandler($tmpdir);
+
+        ob_start();
+        $result = $obj->sendOutput("test01/sample.txt");
+        $output = ob_get_clean();
+
+        $this->assertTrue($result);
+        $this->assertSame(file_get_contents("{$tmpdir}/test01/sample.txt"), $output);
+        $this->assertFalse($obj->sendOutput("test01/notfound.txt"));
     }
 }

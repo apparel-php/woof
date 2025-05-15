@@ -141,11 +141,12 @@ class DataVariantContainerTest extends TestCase
     public function testLoad(): void
     {
         $now       = 1555555555;
+        $content   = "load target content\n";
         $container = new DataVariantContainer($this->storage, "cache01", ".dat", null, new FixedClock($now));
         $variant   = $container->load("loadtarget123");
 
         $this->assertSame("loadtarget123", $variant->getId());
-        $this->assertSame("load target content", trim($variant->getContent()));
+        $this->assertSame(strlen($content), $variant->getSize());
         $this->assertSame($now, $variant->getLastModified());
     }
 
@@ -196,5 +197,43 @@ class DataVariantContainerTest extends TestCase
         $this->assertTrue($this->storage->contains("cache01/nosuffixfile"));
         $this->assertTrue($container->contains("nosuffixfile", 3600));
         $this->assertSame("no suffix content", trim($this->storage->get("cache01/nosuffixfile")));
+    }
+
+    /**
+     * 指定されたバリアントが存在する場合はその内容を文字列で返し、存在しない場合は空文字列を返すことを確認します。
+     *
+     * @covers ::getContent
+     */
+    public function testGetContent(): void
+    {
+        $container = new DataVariantContainer($this->storage, "cache01", ".dat");
+        $id        = "contenttarget123";
+        $content   = "Sample Data";
+        $container->save($id, $content);
+
+        $this->assertSame($content, $container->getContent($id));
+        $this->assertSame("", $container->getContent("notfound"));
+    }
+
+    /**
+     * 指定されたバリアントが存在する場合はその内容を標準出力に送信して true を返し、
+     * 存在しない場合は false を返すことを確認します。
+     *
+     * @covers ::sendOutput
+     */
+    public function testSendOutput(): void
+    {
+        $container = new DataVariantContainer($this->storage, "cache01", ".dat");
+        $id        = "validvariant123";
+        $content   = "valid content";
+        $container->save($id, $content);
+
+        ob_start();
+        $result = $container->sendOutput($id);
+        $output = ob_get_clean();
+
+        $this->assertTrue($result);
+        $this->assertSame($content, trim($output));
+        $this->assertFalse($container->sendOutput("notfound"));
     }
 }

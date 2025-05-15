@@ -85,4 +85,28 @@ class NullVariantContainer implements VariantContainer
     {
         return 0;
     }
+
+    /**
+     * 指定された ID のバリアントのコンテンツを文字列として取得します。
+     * 常に空文字列を返します。
+     *
+     * @param string $id 対象のバリアントの ID
+     * @return string 常に空文字列
+     */
+    public function getContent(string $id): string
+    {
+        return "";
+    }
+
+    /**
+     * 指定された ID のバリアントのコンテンツを直接クライアントに送信 (出力) します。
+     * 何も処理を行わず、常に false を返します。
+     *
+     * @param string $id 送信するバリアントの ID
+     * @return bool 常に false
+     */
+    public function sendOutput(string $id): bool
+    {
+        return false;
+    }
 }

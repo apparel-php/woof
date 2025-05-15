@@ -15,18 +15,18 @@ class VariantTest extends TestCase
      *
      * @covers ::__construct
      * @covers ::getId
-     * @covers ::getContent
+     * @covers ::getSize
      * @covers ::getLastModified
      */
     public function testConstructAndGetters(): void
     {
-        $id      = "1234567890abcdef";
-        $content = "<html><body><h1>Hello, World!</h1></body></html>";
-        $mtime   = 1555555555;
-        $obj     = new Variant($id, $content, $mtime);
+        $id    = "1234567890abcdef";
+        $size  = 1024;
+        $mtime = 1555555555;
+        $obj   = new Variant($id, $size, $mtime);
 
         $this->assertSame($id, $obj->getId());
-        $this->assertSame($content, $obj->getContent());
+        $this->assertSame($size, $obj->getSize());
         $this->assertSame($mtime, $obj->getLastModified());
     }
 
@@ -42,7 +42,7 @@ class VariantTest extends TestCase
     {
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage("Invalid variant ID format: '{$invalidId}'");
-        new Variant($invalidId, "Test Content", 1555555555);
+        new Variant($invalidId, 1024, 1555555555);
     }
 
     /**

@@ -120,7 +120,7 @@ class FileVariantContainerTest extends TestCase
         $cachedir = "{$this->tmpdir}/cache01";
         $id       = "loadtarget123";
         $file     = "{$cachedir}/{$id}.dat";
-        $content  = "Lorem Ipsum Cache Content";
+        $content  = "Lorem Ipsum Cache Content\n";
         $mtime    = 1555555555;
         touch($file, $mtime);
 
@@ -129,7 +129,7 @@ class FileVariantContainerTest extends TestCase
 
         $this->assertInstanceOf(Variant::class, $variant);
         $this->assertSame($id, $variant->getId());
-        $this->assertSame($content, trim($variant->getContent()));
+        $this->assertSame(strlen($content), $variant->getSize());
         $this->assertSame($mtime, $variant->getLastModified());
     }
 
@@ -220,5 +220,45 @@ class FileVariantContainerTest extends TestCase
 
         $logContent = file_get_contents($logFile);
         $this->assertStringContainsString("Expired variant cache file deleted: '{$cachedir}/{$expiredId}.dat'", $logContent);
+    }
+
+    /**
+     * 指定されたバリアントが存在する場合はその内容を文字列で返し、存在しない場合は空文字列を返すことを確認します。
+     *
+     * @covers ::getContent
+     */
+    public function testGetContent(): void
+    {
+        $cachedir  = "{$this->tmpdir}/cache01";
+        $id        = "contenttarget123";
+        $content   = "Sample Content";
+        $container = new FileVariantContainer($cachedir);
+        $container->save($id, $content);
+
+        $this->assertSame($content, $container->getContent($id));
+        $this->assertSame("", $container->getContent("notfound"));
+    }
+
+    /**
+     * 指定されたバリアントが存在する場合はその内容を標準出力に送信して true を返し、
+     * 存在しない場合は false を返すことを確認します。
+     *
+     * @covers ::sendOutput
+     */
+    public function testSendOutput(): void
+    {
+        $cachedir  = "{$this->tmpdir}/cache01";
+        $id        = "validvariant123";
+        $content   = "test data";
+        $container = new FileVariantContainer($cachedir);
+        $container->save($id, $content);
+
+        ob_start();
+        $result = $container->sendOutput($id);
+        $output = ob_get_clean();
+
+        $this->assertTrue($result);
+        $this->assertSame($content, trim($output));
+        $this->assertFalse($container->sendOutput("notfound"));
     }
 }

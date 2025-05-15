@@ -23,6 +23,7 @@ use Woof\Log\LoggerBuilder;
 use Woof\Resources;
 use Woof\System\FixedClock;
 use Woof\System\VariablesBuilder;
+use Woof\Web\Cache\VariantBody;
 
 /**
  * Operator のテストです。
@@ -738,15 +739,55 @@ class OperatorTest extends TestCase
             ->build();
         $this->assertEquals(Status::getOK(), $res->getStatus());
 
-        // ViewBody がレンダリング結果の TextBody に置換されていることを確認します
+        // ViewBody がレンダリング結果の VariantBody に置換されていることを確認します
         $body = $res->getBody();
-        $this->assertInstanceOf(TextBody::class, $body);
+        $this->assertInstanceOf(VariantBody::class, $body);
         $this->assertSame("Lorem Ipsum", $body->getOutput());
         $this->assertSame("text/plain", $body->getContentType());
 
         // 新しいキャッシュのメタデータがレスポンスヘッダーに付与されていることを確認します
         $this->assertTrue($res->hasHeader("ETag"));
         $this->assertTrue($res->hasHeader("Last-Modified"));
+    }
+
+    /**
+     * キャッシュが有効で、ステータスが 200 OK 以外の場合、
+     * コンテント・ネゴシエーションを行わず、キャッシュされたコンテンツを持つレスポンスが構築されることを確認します。
+     *
+     * @covers ::build
+     * @covers ::isCacheEnabled
+     */
+    public function testBuildWithCacheForNon200Status(): void
+    {
+        $view       = new OperatorTest_TestView();
+        $env        = $this->createTestWebEnvironment();
+        $expectedId = sha1(serialize($view));
+        $now        = $env->now();
+
+        $tmpdir = self::TMP_DIR;
+        $file   = "{$tmpdir}/data01/cache/{$expectedId}.dat";
+        file_put_contents($file, "Cached Error Content");
+        touch($file, $now);
+
+        // リクエストヘッダーがキャッシュの条件に一致する状態 (通常なら 304 になる状態) にします
+        $res = $this->createTestObjectWithCache($now, $expectedId)
+            ->setEnablesCache(true)
+            ->setView($view)
+            ->setStatus(Status::get404())
+            ->build();
+
+        // 304 ではなく 404 が維持されることを確認します
+        $this->assertEquals(Status::get404(), $res->getStatus());
+
+        // ViewBody がレンダリング結果の VariantBody に置換されていることを確認します
+        $body = $res->getBody();
+        $this->assertInstanceOf(VariantBody::class, $body);
+        $this->assertSame("Cached Error Content", $body->getOutput());
+        $this->assertSame("text/plain", $body->getContentType());
+
+        // ETag, Last-Modified がレスポンスヘッダーに付与されていないことを確認します
+        $this->assertFalse($res->hasHeader("ETag"));
+        $this->assertFalse($res->hasHeader("Last-Modified"));
     }
 }
 

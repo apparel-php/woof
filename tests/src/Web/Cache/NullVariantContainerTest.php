@@ -71,4 +71,26 @@ class NullVariantContainerTest extends TestCase
         $obj = NullVariantContainer::getInstance();
         $this->assertSame(0, $obj->cleanExpiredVariants(3600));
     }
+
+    /**
+     * 常に空文字列を返すことを確認します。
+     *
+     * @covers ::getContent
+     */
+    public function testGetContent(): void
+    {
+        $obj = NullVariantContainer::getInstance();
+        $this->assertSame("", $obj->getContent("dummy"));
+    }
+
+    /**
+     * 常に false を返すことを確認します。
+     *
+     * @covers ::sendOutput
+     */
+    public function testSendOutput(): void
+    {
+        $obj = NullVariantContainer::getInstance();
+        $this->assertFalse($obj->sendOutput("dummy"));
+    }
 }

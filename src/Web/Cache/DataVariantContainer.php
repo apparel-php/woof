@@ -142,8 +142,8 @@ class DataVariantContainer implements VariantContainer
             throw new LogicException("Variant data not found for ID: '{$id}'");
         }
 
-        $content = $this->storage->get($key);
-        $mtime   = $this->storage->getModifiedTime($key);
+        $size  = $this->storage->getSize($key);
+        $mtime = $this->storage->getModifiedTime($key);
 
         // @codeCoverageIgnoreStart
         if ($mtime === 0) {
@@ -151,7 +151,7 @@ class DataVariantContainer implements VariantContainer
         }
         // @codeCoverageIgnoreEnd
 
-        return new Variant($id, $content, $mtime);
+        return new Variant($id, $size, $mtime);
     }
 
     /**
@@ -173,5 +173,29 @@ class DataVariantContainer implements VariantContainer
         // @codeCoverageIgnoreEnd
 
         return $result;
+    }
+
+    /**
+     * 指定された ID のバリアントのコンテンツを文字列として取得します。
+     *
+     * @param string $id 対象のバリアントの ID
+     * @return string コンテンツの文字列
+     */
+    public function getContent(string $id): string
+    {
+        $key = $this->formatKey($id);
+        return $this->storage->get($key);
+    }
+
+    /**
+     * 指定された ID のバリアントのコンテンツを直接クライアントに送信 (出力) します。
+     *
+     * @param string $id 送信するバリアントの ID
+     * @return bool 送信に成功した場合は true
+     */
+    public function sendOutput(string $id): bool
+    {
+        $key = $this->formatKey($id);
+        return $this->storage->sendOutput($key);
     }
 }
