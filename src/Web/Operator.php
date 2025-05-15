@@ -467,20 +467,22 @@ class Operator
         $storage = $this->env->getVariantStorage();
         $body    = $builder->getBody();
         $variant = $storage->fetchVariant($body);
+        $isOK    = $builder->getStatus() === Status::getOK();
 
-        $builder
-            ->setHeader(new TextField("ETag", $variant->getId()))
-            ->setHeader(new HttpDate("Last-Modified", $variant->getLastModified()));
-
-        if ($this->checkNotModified($variant->getLastModified(), $variant->getId())) {
-            return $builder
-                ->setStatus(Status::get304())
-                ->setBody(EmptyBody::getInstance())
-                ->build();
-        } else {
-            return $builder
-                ->setBody(new VariantBody($storage->getVariantContainer(), $variant, $body->getContentType()))
-                ->build();
+        if ($isOK) {
+            $builder
+                ->setHeader(new TextField("ETag", $variant->getId()))
+                ->setHeader(new HttpDate("Last-Modified", $variant->getLastModified()));
         }
+
+        if ($isOK && $this->checkNotModified($variant->getLastModified(), $variant->getId())) {
+            $builder
+                ->setStatus(Status::get304())
+                ->setBody(EmptyBody::getInstance());
+        } else {
+            $builder->setBody(new VariantBody($storage->getVariantContainer(), $variant, $body->getContentType()));
+        }
+
+        return $builder->build();
     }
 }
